@@ -296,13 +296,14 @@ namespace {
         u =  dot(E2,DAO) * invdet;
         v = -dot(E1,DAO) * invdet;
         t =  dot(AO,N)   * invdet;
-        return (
-            (fabs(det) >= 1e-20) &&
-            (bidirectional || t >= 0.0) &&
-            (u >= 0.0) &&
-            (v >= 0.0) &&
-            ((u+v) <= 1.0)
-        );
+		static constexpr double eps = 1e-10;
+		return (
+		    (fabs(det) >= 1e-20) &&
+		    (bidirectional || t >= 0.0) &&
+		    (u >= -eps) &&
+		    (v >= -eps) &&
+		    ((u+v) <= 1.0 + eps)
+		);
     }
 
     inline double max3(double x1, double x2, double x3) {
